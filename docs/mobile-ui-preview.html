@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClubHub Mobile — Full 32-Screen Interactive Prototype (Kotlin / Android)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --ink:#0b1220;--ink2:#364152;--ink3:#566173;
+      --accent:#0062e0;--accent2:#004fc0;--accentSoft:#e3eeff;
+      --green:#15803d;--greenSoft:#e4f7ec;--orange:#b45309;--orangeSoft:#fef3c7;
+      --red:#b91c1c;--redSoft:#fee2e2;--violet:#6d28d9;--violetSoft:#efe8ff;
+      --border:#e2e8f0;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Inter",system-ui,sans-serif;color:var(--ink);min-height:100vh;padding:24px 16px 56px;
+      background:#fafbfd;
+      background-image:
+        radial-gradient(640px 680px at 14% 12%,rgba(190,214,253,.28) 0%,transparent 75%),
+        radial-gradient(680px 620px at 88% 8%,rgba(228,218,252,.28) 0%,transparent 75%),
+        radial-gradient(620px 500px at 26% 96%,rgba(248,220,235,.26) 0%,transparent 72%),
+        radial-gradient(600px 520px at 94% 90%,rgba(208,238,251,.28) 0%,transparent 72%);
+      background-attachment:fixed;
+    }
+    .wrap{max-width:1260px;margin:0 auto}
+    .topbar{
+      display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;
+      background:rgba(255,255,255,.86);backdrop-filter:blur(24px);border:1px solid #fff;
+      border-radius:24px;padding:16px 22px;box-shadow:0 12px 30px rgba(11,18,32,.08);margin-bottom:20px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background:linear-gradient(135deg,#3b82f6,#6366f1 55%,#7c3aed);
+      color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center;
+      box-shadow:0 8px 18px rgba(59,130,246,.32);
+    }
+    .brand h1{font-size:18px;font-weight:800;letter-spacing:-.02em}
+    .brand p{font-size:12px;color:var(--ink3);font-weight:500}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .seg{display:inline-flex;background:#eef2f7;padding:4px;border-radius:999px;gap:2px}
+    .seg button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font:600 12px "Inter",sans-serif;color:var(--ink2);cursor:pointer}
+    .seg button.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(0,98,224,.28)}
+    .figma-link{text-decoration:none;background:var(--ink);color:#fff;font-weight:700;font-size:12px;padding:10px 16px;border-radius:999px}
+    .grid{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+    @media(max-width:960px){.grid{grid-template-columns:1fr}}
+    .sidebar{
+      background:rgba(255,255,255,.84);backdrop-filter:blur(22px);border:1px solid #fff;
+      border-radius:24px;padding:14px;box-shadow:0 12px 26px rgba(11,18,32,.07);
+      max-height:800px;overflow-y:auto;scrollbar-width:thin;
+    }
+    .sidebar h2{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin:12px 8px 6px}
+    .sidebar h2:first-child{margin-top:4px}
+    .sbtn{
+      width:100%;border:1px solid transparent;background:transparent;display:flex;align-items:center;gap:8px;
+      padding:7px 9px;border-radius:12px;cursor:pointer;text-align:left;font:600 12px/1.2 "Inter",sans-serif;color:var(--ink2);
+    }
+    .sbtn:hover{background:rgba(227,238,255,.6)}
+    .sbtn.active{background:var(--accentSoft);color:var(--accent2);border-color:#bfdbfe}
+    .tag{font-size:9px;font-weight:800;padding:3px 6px;border-radius:6px;background:#e2e8f0;color:var(--ink);flex-shrink:0}
+    .sbtn.active .tag{background:var(--accent);color:#fff}
+    .stage{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start}
+    .phone{
+      width:390px;height:800px;border-radius:44px;border:8px solid #0b1220;background:#fafbfd;
+      box-shadow:0 28px 65px rgba(11,18,32,.18);position:relative;overflow:hidden;display:flex;flex-direction:column;
+      background-image:
+        radial-gradient(280px 280px at 10% 6%,rgba(190,214,253,.28),transparent 72%),
+        radial-gradient(280px 280px at 95% 8%,rgba(228,218,252,.28),transparent 72%),
+        radial-gradient(280px 260px at 15% 92%,rgba(248,220,235,.26),transparent 72%),
+        radial-gradient(280px 260px at 92% 90%,rgba(208,238,251,.28),transparent 72%);
+    }
+    .phone.dark{background:#0b1220;background-image:none;color:#fff}
+    .phone.wire{background:#fff!important;background-image:none!important;filter:grayscale(1)}
+    .phone.wire .card,.phone.wire .hero{background:#f1f5f9!important;border:1.5px dashed #64748b!important;box-shadow:none!important;color:#0f172a!important}
+    .phone.wire .hero *{color:#0f172a!important}
+    .sb{height:38px;padding:12px 24px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:700;flex-shrink:0}
+    .body{flex:1;overflow-y:auto;padding:10px 16px 86px;display:flex;flex-direction:column;gap:11px;scrollbar-width:none}
+    .body::-webkit-scrollbar{display:none}
+    .card{background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border:1px solid #fff;border-radius:20px;padding:13px;box-shadow:0 8px 20px rgba(11,18,32,.07)}
+    .hero{background:linear-gradient(135deg,#6aa6ff,#1e4fd8);color:#fff;border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 26px rgba(30,79,216,.28)}
+    .pill{display:inline-flex;align-items:center;font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;width:fit-content}
+    .blue{background:var(--accentSoft);color:var(--accent)}.green{background:var(--greenSoft);color:var(--green)}
+    .orange{background:var(--orangeSoft);color:var(--orange)}.red{background:var(--redSoft);color:var(--red)}
+    .violet{background:var(--violetSoft);color:var(--violet)}.gray{background:#e2e8f0;color:var(--ink2)}.white{background:#fff;color:var(--accent2)}
+    .btn{width:100%;height:44px;border-radius:999px;border:0;font:700 12px "Inter",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+    .btn-p{background:var(--accent);color:#fff}.btn-s{background:#fff;color:var(--ink);border:1px solid #cbd5e1}
+    .btn-g{background:var(--green);color:#fff}.btn-r{background:var(--redSoft);color:var(--red)}.btn-o{background:var(--orangeSoft);color:var(--orange)}
+    .inp{height:40px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;padding:0 12px;font-size:12px;display:flex;align-items:center;justify-content:space-between;color:var(--ink)}
+    .mark{width:38px;height:38px;border-radius:12px;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex-shrink:0}
+    .row{display:flex;align-items:center;gap:10px;cursor:pointer}
+    .bnav{position:absolute;bottom:14px;left:16px;right:16px;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:space-around;padding:0 8px;box-shadow:0 12px 26px rgba(11,18,32,.16)}
+    .bnav.light{background:rgba(255,255,255,.92);border:1px solid #fff}
+    .bnav.dark{background:rgba(11,18,32,.95)}
+    .bnav button{border:0;background:transparent;padding:6px 12px;border-radius:999px;font:700 10px "Inter",sans-serif;cursor:pointer}
+    .bnav.light button{color:var(--ink3)}.bnav.light button.active{background:var(--accentSoft);color:var(--accent)}
+    .bnav.dark button{color:#cbd5e1}.bnav.dark button.active{background:var(--accent);color:#fff}
+    .qr{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;background:#fff;padding:10px;border-radius:14px;margin:0 auto}
+    .qr span{aspect-ratio:1;border-radius:1.5px;display:block}.qr span.on{background:#0b1220}
+    .bar-bg{height:8px;background:var(--accentSoft);border-radius:999px;overflow:hidden;flex:1}
+    .bar-fg{height:100%;background:var(--accent);border-radius:999px}
+    .inspector{flex:1;min-width:250px;max-width:340px;background:rgba(255,255,255,.86);backdrop-filter:blur(22px);border:1px solid #fff;border-radius:24px;padding:18px;box-shadow:0 12px 26px rgba(11,18,32,.07)}
+    .inspector h3{font-size:19px;font-weight:800;margin:8px 0 6px}
+    .inspector p{font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:12px}
+    .kv{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:11px}
+    .kv div{display:flex;justify-content:space-between;gap:8px}
+    .kv code{background:var(--accentSoft);color:var(--accent2);padding:2px 6px;border-radius:6px;font-weight:700;font-size:10px}
+    .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+    .links button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 11px;font:700 10px "Inter",sans-serif;color:var(--ink);cursor:pointer}
+    .links button:hover{background:var(--accentSoft);border-color:#93c5fd;color:var(--accent2)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">C</div>
+        <div>
+          <h1>ClubHub Mobile — Full 35-Screen Prototype</h1>
+          <p>32 Desktop Screens + 3 New Team Finder Screens (US-36) · Auth, Student, Club Admin, Reviewer & Global Admin</p>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="seg">
+          <button id="m-hifi" class="active" onclick="setMode('hifi')">High-Fi UI</button>
+          <button id="m-wire" onclick="setMode('wire')">Wireframe</button>
+        </div>
+        <a class="figma-link" href="https://www.figma.com/design/L2z5ab5Xzm7IBbbj5Ksoxy" target="_blank" rel="noreferrer">Open Figma Prototype (104 links) ↗</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main class="stage">
+        <div class="phone" id="phone">
+          <div class="sb"><span>9:41</span><span>5G ●●● 94%</span></div>
+          <div class="body" id="body"></div>
+          <div id="navslot"></div>
+        </div>
+        <section class="inspector" id="inspector"></section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let mode='hifi', cur='s01', scanN=24;
+    const qr=(sz=170)=>{let o='';for(let r=0;r<13;r++)for(let c=0;c<13;c++){const f=(r<4&&c<4)||(r<4&&c>=9)||(r>=9&&c<4);const on=f?((r%9===0||r%9===3||c%9===0||c%9===3)||((r===1||r===2||r===10||r===11)&&(c===1||c===2||c===10||c===11))):((r*7+c*11+r*c)%5)<2;o+=`<span class="${on?'on':''}"></span>`;}return `<div class="qr" style="width:${sz}px;height:${sz}px">${o}</div>`;};
+    const navBar=(type,items,act)=>`<div class="bnav ${type}">${items.map(([id,lbl])=>`<button class="${id===act?'active':''}" onclick="go('${id}')">${lbl}</button>`).join('')}</div>`;
+    const stuNav=act=>navBar('light',[['s04','Discover'],['s06','Calendar'],['s07','Clubs'],['s09','Me']],act);
+    const admNav=act=>navBar('dark',[['s12','Overview'],['s13','Events'],['s17','Members'],['s19','Reports']],act);
+    const revNav=act=>navBar('dark',[['s21','Inbox'],['s22','Rooms'],['s23','History']],act);
+    const glbNav=act=>navBar('dark',[['s24','Overview'],['s25','Clubs'],['s28','Users'],['s29','Rooms'],['s32','Audit']],act);
+
+    const S = {
+      s01:{g:'Auth (3)',c:'S-01',t:'Sign In',r:'/login',api:'POST /auth/login',go:['s04','s02','s03'],d:'Matches desktop SignInPage.tsx: signature C gradient mark, floating DataThon & BC-0824 preview cards, forgot PW & invite links.',h:()=>`
+        <div style="display:flex;gap:10px;align-items:center;padding:6px 0"><div class="logo">C</div><div><strong style="font-size:20px">ClubHub</strong><div style="font-size:11px;color:var(--ink3)">SIG ESTIN · Béjaïa</div></div></div>
+        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:8px">
+          <div class="card" style="padding:11px"><span class="pill violet">LIVE EVENT</span><div style="font-size:12px;font-weight:800;margin-top:4px">DataThon kickoff</div><div style="font-size:10px;color:var(--ink3)">Wed 9 Dec · 78 going</div></div>
+          <div style="background:linear-gradient(135deg,#0b1220,#1e3a8a);color:#fff;border-radius:18px;padding:11px"><span class="pill green">TICKET QR</span><div style="font-size:16px;font-weight:800;margin-top:4px">BC-0824</div><div style="font-size:10px;color:#cbd5e1">Lab 3 · Bytecraft</div></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:9px"><strong style="font-size:17px">Sign in to your space</strong>
+          <div class="inp">a.benali@estin.dz</div><div class="inp">•••••••••• <span style="color:var(--accent);font-weight:700">Show</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700"><span style="color:var(--accent);cursor:pointer" onclick="go('s03')">Forgot password?</span><span style="color:var(--violet);cursor:pointer" onclick="go('s02')">Have an invite?</span></div>
+          <button class="btn btn-p" onclick="go('s04')">Sign in</button>
+          <button class="btn btn-s" onclick="go('s04')">Browse clubs as guest</button>
+        </div>`},
+      s02:{g:'Auth (3)',c:'S-02',t:'Accept Invite',r:'/invite/:token',api:'POST /invitations/{t}/accept',go:['s08','s01'],d:'Preview club invitation (club, inviter, role, expiry). Accepting auto-follows & unlocks club admin role.',h:()=>`
+        <div class="hero" style="align-items:center;text-align:center"><div class="mark" style="background:#fff;color:var(--accent2);width:50px;height:50px">BC</div><span class="pill white">INVITED BY K. MANSOURI</span><h2 style="font-size:22px">Join Bytecraft</h2><p style="font-size:12px;opacity:.9">Club Admin · Events Dept</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--ink3)">Email</span><strong>a.benali@estin.dz</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--ink3)">Role</span><strong>Club Admin</strong></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--ink3)">Expires</span><strong>In 6 days</strong></div>
+        </div>
+        <button class="btn btn-g" onclick="go('s08')">Accept invitation & join</button>
+        <button class="btn btn-r" onclick="go('s01')">Decline invitation</button>`},
+      s03:{g:'Auth (3)',c:'S-03',t:'Reset Password',r:'/reset-password',api:'POST /auth/password-reset/confirm',go:['s01'],d:'Single-use reset token confirmation; old JWT tokens are revoked after update.',h:()=>`
+        <div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="logo" style="width:40px;height:40px;font-size:17px">C</div><h2 style="font-size:20px">Set a new password</h2>
+          <p style="font-size:12px;color:var(--ink3)">Min 10 characters. Previous sessions will be signed out.</p>
+          <div class="inp">New password (10+ chars)</div><div class="inp">Confirm new password</div>
+          <span class="pill green">✓ Single-use token verified</span>
+          <button class="btn btn-p" onclick="go('s01')">Update password</button>
+        </div>`},
+      s04:{g:'Student (8)',c:'S-04',t:'Discover',r:'/discover',api:'GET /activities/',nav:stuNav,go:['s05','s11'],d:'Main student feed with search, category chips, featured Bytecraft hero, and weekly events.',h:()=>`
+        <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;color:var(--ink3)">Good afternoon, Amina</div><h2 style="font-size:24px;font-weight:800">Discover</h2></div><button class="card" style="padding:8px 11px;border-radius:999px;cursor:pointer" onclick="go('s11')">🔔</button></div>
+        <div class="inp" style="border-radius:999px;color:var(--ink3)">🔍 Search workshops, clubs, rooms…</div>
+        <div class="hero" style="cursor:pointer" onclick="go('s05')"><div style="display:flex;justify-content:space-between"><span class="pill white">BYTECRAFT</span><span class="pill green">17 left</span></div><h3 style="font-size:20px">Intro to Git & GitHub</h3><div style="font-size:11px;opacity:.92">Tue 8 Dec · 10:00–12:00 · Lab 3</div></div>
+        <div class="card row" onclick="go('s05')"><div class="mark" style="background:linear-gradient(135deg,#b07cff,#5b3be0)">SA</div><div style="flex:1"><strong style="font-size:13px">DataThon kickoff</strong><div style="font-size:11px;color:var(--ink3)">Wed 9 Dec · Amphi B</div></div><span class="pill green">42 left</span></div>
+        <div class="card row" onclick="go('s05')"><div class="mark" style="background:linear-gradient(135deg,#6fd59d,#12834c)">OR</div><div style="flex:1"><strong style="font-size:13px">Campus clean-up</strong><div style="font-size:11px;color:var(--ink3)">Thu 10 Dec · Main gate</div></div><span class="pill green">29 left</span></div>
+        <div class="card row" onclick="go('s05')"><div class="mark" style="background:linear-gradient(135deg,#6aa6ff,#1e4fd8)">BC</div><div style="flex:1"><strong style="font-size:13px">UI design crash course</strong><div style="font-size:11px;color:var(--ink3)">Fri 11 Dec · Lab 2</div></div><span class="pill orange">2 left</span></div>`},
+      s05:{g:'Student (8)',c:'S-05',t:'Activity Detail',r:'/activities/:id',api:'POST /activities/{id}/registrations/',go:['s10','s04'],d:'Live capacity bar, program timeline, share intent, and atomic 1-tap registration.',h:()=>`
+        <div class="hero"><span class="pill white">BYTECRAFT · WORKSHOP</span><h2 style="font-size:22px">Intro to Git & GitHub</h2><div style="font-size:11px">Beginner friendly · Certificate</div></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="card"><strong>Tue 8 Dec</strong><div style="font-size:11px;color:var(--ink3)">10:00–12:00</div></div><div class="card"><strong>Lab 3, Bldg B</strong><div style="font-size:11px;color:var(--ink3)">1st floor</div></div></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:6px"><span>23 / 40 registered</span><span style="color:var(--green)">17 left</span></div><div class="bar-bg"><div class="bar-fg" style="width:58%"></div></div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:7px"><strong>Program</strong><div style="font-size:11px"><span class="pill blue">10:00</span> Setup & welcome</div><div style="font-size:11px"><span class="pill blue">10:20</span> First commits</div><div style="font-size:11px"><span class="pill blue">10:50</span> Branches & merge</div></div>
+        <button class="btn btn-p" onclick="go('s10')">Sign up · Get QR ticket</button>`},
+      s06:{g:'Student (8)',c:'S-06',t:'Calendar',r:'/calendar',api:'GET /me/registrations/',nav:stuNav,go:['s05'],d:'Week strip color-coded by club with All campus / My schedule toggle.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">December 2026</h2>
+        <div class="card" style="display:flex;justify-content:space-between;padding:8px">${[['M',7,0],['T',8,1],['W',9,0],['T',10,0],['F',11,0],['S',12,0]].map(([d,n,a])=>`<div style="text-align:center;padding:6px 9px;border-radius:12px;background:${a?'var(--accent)':'transparent'};color:${a?'#fff':'var(--ink)'}"><div style="font-size:9px">${d}</div><strong>${n}</strong></div>`).join('')}</div>
+        ${[['#2f6bee','Intro to Git & GitHub','Tue · Lab 3','GOING','green'],['#7c5cfc','DataThon kickoff','Wed · Amphi B','GOING','green'],['#2fb573','Campus clean-up','Thu · Main gate','GOING','green']].map(([c,t,m,s,b])=>`<div class="card row" onclick="go('s05')"><div style="width:4px;height:38px;border-radius:4px;background:${c}"></div><div style="flex:1"><strong style="font-size:13px">${t}</strong><div style="font-size:11px;color:var(--ink3)">${m}</div></div><span class="pill ${b}">${s}</span></div>`).join('')}`},
+      s07:{g:'Student (8)',c:'S-07',t:'Clubs Directory',r:'/clubs',api:'GET /clubs/',nav:stuNav,go:['s08'],d:'Searchable list of all 6 active ESTIN clubs with Follow toggles.',h:()=>`
+        <h2 style="font-size:24px;font-weight:800">ESTIN Clubs</h2>
+        ${[['BC','#6aa6ff,#1e4fd8','Bytecraft','128 members',1],['SA','#b07cff,#5b3be0','School of AI','96 members',1],['OR','#6fd59d,#12834c','ORIGO','64 members',1],['NX','#9b9bf7,#3f3fbf','NEXUS','74 members',0],['LD','#ffb066,#d95f0e','LDC','58 members',0],['GD','#5fc8f8,#0b7fb8','GDSC ESTIN','83 members',0]].map(([s,g,n,m,f])=>`<div class="card row" onclick="go('s08')"><div class="mark" style="background:linear-gradient(135deg,${g})">${s}</div><div style="flex:1"><strong style="font-size:13px">${n}</strong><div style="font-size:11px;color:var(--ink3)">${m}</div></div><span class="pill ${f?'blue':''}" style="${f?'':'background:var(--accent);color:#fff'}">${f?'Following':'+ Follow'}</span></div>`).join('')}`},
+      s08:{g:'Student (8)',c:'S-08',t:'Club Public Page',r:'/clubs/:slug',api:'GET /clubs/{slug}/',go:['s05','s07'],d:'Public club profile opened by slug (/clubs/bytecraft): stats, departments, description & upcoming events.',h:()=>`
+        <div class="hero"><div style="display:flex;justify-content:space-between"><button style="border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:4px 10px;cursor:pointer" onclick="go('s07')">←</button><span class="pill white">Following</span></div><h2 style="font-size:22px">Bytecraft</h2><p style="font-size:11px;opacity:.92">Tech · ESTIN · Since 2019</p></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[['128','Members'],['342','Followers'],['12','Events']].map(([v,l])=>`<div class="card" style="text-align:center;padding:10px"><strong style="font-size:18px;color:var(--accent)">${v}</strong><div style="font-size:10px;color:var(--ink3)">${l}</div></div>`).join('')}</div>
+        <div class="card"><strong style="font-size:12px">Departments</strong><div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px"><span class="pill blue">Tech</span><span class="pill blue">Events</span><span class="pill blue">Design</span><span class="pill blue">Comm</span></div></div>
+        <div class="card row" onclick="go('s05')"><div style="flex:1"><strong style="font-size:13px">Intro to Git & GitHub</strong><div style="font-size:11px;color:var(--ink3)">Tue 8 Dec · Lab 3</div></div><span class="pill green">17 left</span></div>`},
+      s09:{g:'Student (8)',c:'S-09',t:'My Space',r:'/me',api:'GET /me/registrations/',nav:stuNav,go:['s10','s05'],d:'Personal stats, dark Offline QR Next Ticket card, upcoming list, and CSV history export.',h:()=>`
+        <div class="card row"><div class="mark" style="background:linear-gradient(135deg,#fca5a5,#f472b6)">AB</div><div><strong>Amina Benali</strong><div style="font-size:11px;color:var(--ink3)">2CS SIQ · a.benali@estin.dz</div></div></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[['3','Clubs'],['7','Attended'],['4','Certs']].map(([v,l])=>`<div class="card" style="text-align:center;padding:10px"><strong style="font-size:20px;color:var(--accent)">${v}</strong><div style="font-size:10px;color:var(--ink3)">${l}</div></div>`).join('')}</div>
+        <div style="background:linear-gradient(135deg,#0b1220,#1e3a8a);border-radius:22px;padding:12px;color:#fff;display:flex;gap:12px;align-items:center;cursor:pointer" onclick="go('s10')">${qr(72)}<div><span class="pill green">OFFLINE READY</span><div style="font-size:13px;font-weight:800;margin-top:4px">Intro to Git & GitHub</div><div style="font-size:15px;font-weight:800;color:#93c5fd">BC-0824</div></div></div>
+        <button class="btn btn-s">Export participation history (CSV)</button>`},
+      s10:{g:'Student (8)',c:'S-10',t:'QR Ticket',r:'/ticket',api:'ZXing + Room Cache',go:['s09','s04'],d:'Full-screen offline QR ticket pass with Add to Android Calendar and cancel dialog.',h:()=>`
+        <div style="display:flex;justify-content:space-between;align-items:center"><button class="card" style="padding:6px 11px;border-radius:999px;cursor:pointer" onclick="go('s09')">←</button><strong>Your Ticket</strong><span class="pill green">OFFLINE</span></div>
+        <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;padding:20px 14px"><span class="pill blue" style="margin:0 auto">BYTECRAFT · WORKSHOP</span><h2 style="font-size:20px">Intro to Git & GitHub</h2>${qr(182)}<div style="font-size:24px;font-weight:800;color:var(--accent)">BC-0824</div><div style="display:flex;justify-content:space-between;font-size:11px;border-top:1px solid var(--border);padding-top:10px"><span><strong>Amina Benali</strong></span><span><strong>Lab 3, Bldg B</strong></span></div></div>
+        <button class="btn btn-p">Add to Android Calendar</button><button class="btn btn-r" onclick="go('s04')">Cancel registration</button>`},
+      s11:{g:'Student (8)',c:'S-11',t:'Settings & Alerts',r:'/settings',api:'PATCH /auth/me',go:['s01','s12','s21','s24'],d:'4-tab desktop parity (Profile, Alerts, Privacy, Password) plus workspace role switchers.',h:()=>`
+        <h2 style="font-size:21px;font-weight:800">Settings & Alerts</h2>
+        <div style="display:flex;gap:5px"><span class="pill blue" style="background:var(--accent);color:#fff">Profile</span><span class="pill gray">Alerts (3)</span><span class="pill gray">Privacy</span><span class="pill gray">Password</span></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="inp">Year: 2CS ▾</div><div class="inp">Speciality: SIQ ▾</div><button class="btn btn-p" style="height:38px">Save profile</button></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:9px;font-size:12px;font-weight:700">
+          <div style="display:flex;justify-content:space-between;cursor:pointer" onclick="go('s12')"><span>Club Admin · Bytecraft</span><span style="color:var(--accent)">/admin ›</span></div>
+          <div style="display:flex;justify-content:space-between;cursor:pointer" onclick="go('s21')"><span>School Reviewer</span><span style="color:var(--accent)">/reviewer ›</span></div>
+          <div style="display:flex;justify-content:space-between;cursor:pointer" onclick="go('s24')"><span>Global Admin · ESTIN</span><span style="color:var(--accent)">/global ›</span></div>
+        </div>
+        <button class="btn btn-r" onclick="go('s01')">Sign out</button>`},
+
+      s12:{g:'Club Admin (9)',c:'S-12',t:'Admin Overview',r:'/admin',api:'GET /clubs/{slug}/stats/',nav:admNav,go:['s14','s15','s18','s17'],d:'4 KPIs, 8-week signup chart, To-do cards (publish / fix changes / invites).',h:()=>`
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:22px;font-weight:800">Bytecraft</h2><span class="pill" style="background:var(--accent);color:#fff;cursor:pointer" onclick="go('s14')">+ New</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[['4','Upcoming'],['2','This week'],['128','Members'],['78%','Turnout']].map(([v,l])=>`<div class="card" style="padding:10px"><div style="font-size:10px;color:var(--ink3)">${l}</div><strong style="font-size:22px">${v}</strong></div>`).join('')}</div>
+        <div class="card"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:8px"><span>Weekly sign-ups (8w)</span><span style="color:var(--green)">+22%</span></div><div style="display:flex;align-items:flex-end;gap:7px;height:52px">${[20,28,22,40,32,48,38,52].map((h,i)=>`<div style="flex:1;height:${h}px;border-radius:6px;background:${i===7?'var(--accent)':'#bfdbfe'}"></div>`).join('')}</div></div>
+        <div class="card" style="background:var(--greenSoft);cursor:pointer" onclick="go('s15')"><strong style="font-size:12px;color:var(--green)">Approved — ready to publish</strong><div style="font-size:11px">Linux basics · Publish →</div></div>
+        <div class="card" style="background:var(--redSoft);cursor:pointer" onclick="go('s18')"><strong style="font-size:12px;color:var(--red)">Changes requested</strong><div style="font-size:11px">Hackathon prep · Fix it →</div></div>`},
+      s13:{g:'Club Admin (9)',c:'S-13',t:'Admin Activities',r:'/admin/activities',api:'GET /activities/?club={id}',nav:admNav,go:['s16','s15','s14'],d:'Club activity list grouped by Published / Review / Drafts with 1-tap Scan QR launch.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">Activities</h2>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between"><span class="pill green">LIVE TODAY</span><strong style="font-size:11px">${scanN}/40 in</strong></div><strong>Intro to Git & GitHub</strong><button class="btn btn-p" onclick="go('s16')">Open QR Door Scanner</button></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:7px"><span class="pill blue">PUBLISHED</span><strong>UI design crash course</strong><button class="btn btn-s" style="height:36px" onclick="go('s15')">Manage activity</button></div>`},
+      s14:{g:'Club Admin (9)',c:'S-14',t:'New Activity Wizard',r:'/admin/activities/new',api:'GET /rooms/{id}/availability/',go:['s18','s13'],d:'4-step wizard featuring live HTTP 409 Room Conflict detection & 3 free alternative slots.',h:()=>`
+        <h2 style="font-size:18px;font-weight:800">New Activity · Step 2/4</h2>
+        <div class="card"><strong style="font-size:13px">Fri 18 Dec · 10:00–12:00 · Amphi A</strong><div style="background:var(--redSoft);color:var(--red);padding:10px;border-radius:12px;font-size:11px;margin-top:8px"><strong>⚠ Room conflict (409)</strong><br>2CS lecture until 11:45 (+15m buffer).</div></div>
+        <strong style="font-size:12px">3 Free Alternatives</strong>
+        ${[['12:15–14:15','Amphi A · same room','Best match','green'],['14:30–16:30','Amphi A · same room','Same day','blue'],['10:00–12:00','Amphi B · 150 seats','Same time','violet']].map(([tm,rm,b,c])=>`<div class="card row"><div style="flex:1"><strong>${tm}</strong><div style="font-size:11px;color:var(--ink3)">${rm}</div></div><span class="pill ${c}">${b}</span></div>`).join('')}
+        <button class="btn btn-p" onclick="go('s18')">Next: Review & Submit →</button>`},
+      s15:{g:'Club Admin (9)',c:'S-15',t:'Manage Activity',r:'/admin/activities/:id',api:'POST /activities/{id}/messages/',go:['s16','s17'],d:'Publish, export roster CSV, add co-organizers, broadcast announcements, or cancel.',h:()=>`
+        <div class="card"><span class="pill green">PUBLISHED</span><h3 style="margin:6px 0 4px">Intro to Git & GitHub</h3><div style="font-size:11px;color:var(--ink3);margin-bottom:8px">23/40 going · Lab 3</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-p" style="height:38px" onclick="go('s16')">Scan QR</button><button class="btn btn-s" style="height:38px">Export CSV</button></div></div>
+        <div class="card"><strong style="font-size:13px">Broadcast to registrants</strong><p style="font-size:11px;color:var(--ink3);margin:6px 0">Bring your laptop charged before 10:00.</p><button class="btn btn-p" style="height:36px;background:var(--accentSoft);color:var(--accent2)">Send announcement</button></div>
+        <button class="btn btn-r">Cancel activity (reason required)</button>`},
+      s16:{g:'Club Admin (9)',c:'S-16',t:'QR Door Scanner',r:'/admin/checkin/:id',api:'POST /activities/{id}/checkins/',dark:true,go:['s13','s17'],d:'Dark-mode CameraX + ML Kit scanner to reduce door glare; includes manual code & Undo.',h:()=>`
+        <div style="display:flex;justify-content:space-between;align-items:center"><button style="border:0;background:#1e293b;color:#fff;border-radius:999px;padding:6px 11px;cursor:pointer" onclick="go('s13')">←</button><strong>QR Door Check-in</strong><span class="pill" style="background:#15803d;color:#fff">${scanN}/40</span></div>
+        <div style="background:#111827;border:1px solid #334155;border-radius:24px;height:250px;display:grid;place-items:center"><div style="width:160px;height:160px;border:3px solid #60a5fa;border-radius:20px;display:grid;place-items:center;position:relative"><div style="position:absolute;left:10px;right:10px;top:50%;height:3px;background:#38bdf8"></div>▦</div></div>
+        <div style="background:#14532d;border:1px solid #22c55e;border-radius:18px;padding:12px;display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:10px;color:#86efac">✓ Checked in!</div><strong>Amina Benali · BC-0824</strong></div><button style="border:0;background:#fff;color:#14532d;border-radius:999px;padding:5px 10px;font-weight:800;cursor:pointer" onclick="scanN=Math.max(0,scanN-1);render()">Undo</button></div>
+        <button class="btn btn-p" onclick="scanN=Math.min(40,scanN+1);render()">Simulate Next QR Scan</button>`},
+      s17:{g:'Club Admin (9)',c:'S-17',t:'Members & Invites',r:'/admin/members',api:'GET /clubs/{slug}/members/',nav:admNav,go:[],d:'Manage active members, roles, departments, pending invites & last-president guard (HTTP 400).',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">Members (128)</h2>
+        ${[['K. Mansouri','President · Tech','violet'],['A. Benali','Admin · Events','blue'],['Y. Khelifi','Member · Design','green'],['n.boud@estin.dz','Invited · Exp 6d','orange']].map(([n,r,c])=>`<div class="card row"><div class="mark" style="background:linear-gradient(135deg,#6aa6ff,#1e4fd8);width:34px;height:34px">${n[0].toUpperCase()}</div><div style="flex:1"><strong style="font-size:12px">${n}</strong><div style="font-size:10px;color:var(--ink3)">${r}</div></div><span class="pill ${c}">${r.includes('Invited')?'Resend':'Edit'}</span></div>`).join('')}`},
+      s18:{g:'Club Admin (9)',c:'S-18',t:'Club Approvals',r:'/admin/approvals',api:'POST /approvals/{id}/resubmit/',go:['s13'],d:'Track reviewer feedback, fix supervisor rule & resubmit, or publish approved events in 1 tap.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">Approval Tracking</h2>
+        <div class="card"><span class="pill red">CHANGES REQUESTED</span><h3 style="margin:6px 0 4px">Hackathon prep night</h3><div style="background:var(--orangeSoft);color:var(--orange);padding:9px;border-radius:12px;font-size:11px;margin-bottom:8px">Add faculty supervisor (ends after 18:00).</div><button class="btn btn-p" style="height:38px">Add supervisor & resubmit</button></div>
+        <div class="card"><span class="pill green">APPROVED</span><h3 style="margin:6px 0">SkillFest · day 2</h3><button class="btn btn-g" style="height:36px" onclick="go('s13')">Publish in 1 tap</button></div>`},
+      s19:{g:'Club Admin (9)',c:'S-19',t:'Reports & CSV',r:'/admin/reports',api:'GET /clubs/{slug}/attendance.csv',nav:admNav,go:[],d:'Club KPIs, department breakdown bars, and 4 UTF-8 BOM formula-safe CSV exports.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">Club Reports</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="card"><div style="font-size:10px;color:var(--ink3)">Turnout</div><strong style="font-size:22px;color:var(--accent)">78%</strong></div><div class="card"><div style="font-size:10px;color:var(--ink3)">Sign-ups</div><strong style="font-size:22px;color:var(--accent)">428</strong></div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:7px"><strong>Exports (UTF-8 BOM)</strong><button class="btn btn-s" style="height:36px">↓ Participation CSV</button><button class="btn btn-s" style="height:36px">↓ Attendance CSV</button><button class="btn btn-s" style="height:36px">↓ Members CSV</button><button class="btn btn-s" style="height:36px">↓ Sign-ups CSV</button></div>`},
+      s20:{g:'Club Admin (9)',c:'S-20',t:'Club Page Editor',r:'/admin/club-page',api:'PATCH /clubs/{slug}/page/',go:['s08'],d:'Edit tagline, category, social links & contact email with live card preview.',h:()=>`
+        <div class="hero"><span class="pill white">LIVE PREVIEW</span><h3>Bytecraft · Tech</h3><p style="font-size:11px">Workshops, Welcome Day and SkillFest.</p></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="inp">Bytecraft</div><div class="inp">Workshops, Welcome Day & SkillFest</div><div class="inp">@bytecraft.estin</div><button class="btn btn-p" onclick="go('s08')">Save & preview</button></div>`},
+
+      s21:{g:'Reviewer (3)',c:'S-21',t:'Reviewer Inbox',r:'/reviewer',api:'POST /approvals/{id}/decision/',nav:revNav,go:['s23','s22'],d:'Automatic checks (room free, capacity, >18h rule), mandatory comment & 3 decision buttons.',h:()=>`
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:22px;font-weight:800">Inbox</h2><span class="pill orange">3 WAITING</span></div>
+        <div class="card"><strong style="font-size:15px">Bytecraft · Linux basics</strong><div style="font-size:11px;color:var(--ink3)">Mon 21 Dec · 10:00–12:00 · Lab 3</div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:6px"><strong style="font-size:12px">Automatic Checks</strong><div class="pill green" style="width:100%">✓ Room free (15 min buffer ok)</div><div class="pill green" style="width:100%">✓ Capacity fits (40 ≤ 45)</div><div class="pill green" style="width:100%">✓ Supervisor OK (ends 12:00)</div></div>
+        <button class="btn btn-g" onclick="go('s23')">Approve & confirm room</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-o" style="height:40px" onclick="go('s23')">Request changes</button><button class="btn btn-r" style="height:40px" onclick="go('s23')">Reject</button></div>`},
+      s22:{g:'Reviewer (3)',c:'S-22',t:'Room Calendar',r:'/reviewer/rooms',api:'GET /rooms/calendar/',nav:revNav,go:[],d:'Campus room schedule color-coded by Approved, Held (pending), and Class timetable.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">Room Calendar</h2>
+        <div style="display:flex;gap:6px"><span class="pill green">■ Approved</span><span class="pill orange">■ Held</span><span class="pill gray">■ Class</span></div>
+        <div class="card"><strong>Amphi A · 200 seats</strong><div class="pill gray" style="width:100%;margin-top:6px">08:30–10:30 · 2CS Lecture</div><div class="pill orange" style="width:100%;margin-top:5px">14:00–16:00 · SkillFest (Held)</div></div>
+        <div class="card"><strong>Lab 3 · 45 seats</strong><div class="pill green" style="width:100%;margin-top:6px">10:00–12:00 · Intro to Git</div></div>`},
+      s23:{g:'Reviewer (3)',c:'S-23',t:'Decision History',r:'/reviewer/history',api:'GET /approvals/history/',nav:revNav,go:[],d:'Past reviewer decisions with status chips and CSV export.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">History</h2>
+        ${[['Intro to Git & GitHub','APPROVED','green'],['Hackathon prep night','CHANGES','orange'],['Night gaming LAN','REJECTED','red']].map(([t,s,c])=>`<div class="card row"><div style="flex:1"><strong style="font-size:13px">${t}</strong></div><span class="pill ${c}">${s}</span></div>`).join('')}
+        <button class="btn btn-s">↓ Export history CSV</button>`},
+
+      s24:{g:'Global Admin (9)',c:'S-24',t:'Platform Overview',r:'/global',api:'GET /platform/overview/',nav:glbNav,go:['s26','s27','s30','s31'],d:'Direction KPI dashboard with Needs Attention alerts and club activity chart.',h:()=>`
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:20px;font-weight:800">Platform Overview</h2><span class="pill" style="background:var(--accent);color:#fff;cursor:pointer" onclick="go('s26')">+ Add</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[['5/6','Active clubs'],['512','Users'],['6','This week'],['52','Semester']].map(([v,l])=>`<div class="card" style="padding:10px"><div style="font-size:10px;color:var(--ink3)">${l}</div><strong style="font-size:20px">${v}</strong></div>`).join('')}</div>
+        <div class="card" style="background:var(--orangeSoft);cursor:pointer" onclick="go('s27')"><strong style="font-size:12px;color:var(--orange)">GDSC ESTIN has no admin →</strong></div>
+        <div class="card" style="background:var(--accentSoft);cursor:pointer" onclick="go('s30')"><strong style="font-size:12px;color:var(--accent2)">3 approval requests waiting →</strong></div>
+        <div class="card" style="background:var(--redSoft);cursor:pointer" onclick="go('s31')"><strong style="font-size:12px;color:var(--red)">Exam period 10–24 Jan →</strong></div>`},
+      s25:{g:'Global Admin (9)',c:'S-25',t:'All Clubs',r:'/global/clubs',api:'GET /clubs/',nav:glbNav,go:['s26','s27'],d:'Governance directory for Active, Needs Admin, Suspended & Archived clubs.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">All Clubs (6)</h2>
+        ${[['Bytecraft','ACTIVE','green'],['School of AI','ACTIVE','green'],['ORIGO','ACTIVE','green'],['GDSC ESTIN','NEEDS ADMIN','orange']].map(([n,s,c])=>`<div class="card row" onclick="go('s27')"><strong style="flex:1;font-size:13px">${n}</strong><span class="pill ${c}">${s}</span></div>`).join('')}`},
+      s26:{g:'Global Admin (9)',c:'S-26',t:'Add Club',r:'/global/clubs/new',api:'POST /platform/clubs/',go:['s25'],d:'Create a club in needs_admin status and invite first admins in one form.',h:()=>`
+        <h2 style="font-size:20px;font-weight:800">Add Club & Admins</h2>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="inp">CyberSec ESTIN</div><div class="inp">Cybersecurity & CTF</div><div class="inp">a.hamoudi@estin.dz</div><button class="btn btn-p" onclick="go('s25')">Create & send invites</button></div>`},
+      s27:{g:'Global Admin (9)',c:'S-27',t:'Club Governance',r:'/global/clubs/:id',api:'PATCH /platform/clubs/{id}/manage/',go:['s32'],d:'Change club status, store private direction notes, or archive (audited).',h:()=>`
+        <div class="card"><h2 style="font-size:18px">GDSC ESTIN</h2><span class="pill orange" style="margin-top:6px">NEEDS ADMIN</span></div>
+        <div class="card"><strong style="font-size:12px">Private notes</strong><p style="font-size:11px;color:var(--ink3);margin-top:5px">Former president graduated June 2026.</p></div>
+        <button class="btn btn-p">Invite replacement admin</button><button class="btn btn-r" onclick="go('s32')">Archive club (audited)</button>`},
+      s28:{g:'Global Admin (9)',c:'S-28',t:'Users & Roles',r:'/global/users',api:'POST /platform/users/reviewers/',nav:glbNav,go:[],d:'Search users, promote reviewers & activate/deactivate accounts.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">Users (512)</h2>
+        ${[['M. Benali','Global Admin','red'],['Mme S.','Reviewer','violet'],['K. Mansouri','Club Admin','blue'],['A. Benali','Student','green']].map(([n,r,c])=>`<div class="card row"><strong style="flex:1;font-size:13px">${n}</strong><span class="pill ${c}">${r}</span></div>`).join('')}`},
+      s29:{g:'Global Admin (9)',c:'S-29',t:'Rooms & Blocks',r:'/global/rooms',api:'POST /rooms/blocked-periods/',nav:glbNav,go:[],d:'Manage bookable rooms, timetable imports, and exam blocked periods.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">Rooms</h2>
+        <div class="card"><strong>Amphi A · 200 seats</strong><div style="margin-top:6px"><span class="pill green">Bookable ON</span></div></div>
+        <div class="card" style="background:var(--redSoft)"><strong style="color:var(--red);font-size:13px">Winter Exam Period</strong><div style="font-size:11px">10 Jan – 24 Jan 2027 · All blocked</div></div>`},
+      s30:{g:'Global Admin (9)',c:'S-30',t:'All Approvals (RO)',r:'/global/approvals',api:'GET /approvals/',go:[],d:'Read-only cross-club view enforcing HTTP 403 separation of powers.',h:()=>`
+        <h2 style="font-size:20px;font-weight:800">Approvals (Read-Only)</h2>
+        <div class="card" style="background:var(--violetSoft);color:var(--violet);font-size:11px;font-weight:700">Only Reviewers can Approve or Reject (HTTP 403).</div>
+        <div class="card"><strong style="font-size:13px">Linux basics workshop</strong><div style="font-size:11px;color:var(--ink3)">Bytecraft · Waiting 2d</div></div>`},
+      s31:{g:'Global Admin (9)',c:'S-31',t:'Platform Rules',r:'/global/rules',api:'PATCH /platform/rules/',go:[],d:'Configure supervisor-after hour (18:00), review SLA (3d), room buffer (15m) & defaults.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">Platform Rules</h2>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;font-size:12px">
+          <div style="display:flex;justify-content:space-between"><span>Supervisor after</span><span class="pill blue">18:00</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Review SLA</span><span class="pill blue">3 days</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Room buffer</span><span class="pill blue">15 min</span></div>
+        </div>`},
+      s32:{g:'Global Admin (9)',c:'S-32',t:'Audit Log',r:'/global/audit',api:'GET /platform/audit/',nav:glbNav,go:[],d:'Strict append-only audit trail with category filters and CSV export.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">Audit Log</h2>
+        <div class="card" style="background:var(--greenSoft);color:var(--green);font-size:11px;font-weight:700">🔒 Append-only: cannot be edited or deleted.</div>
+        ${[['APPROVAL','Mme S. approved Linux basics'],['CHECK-IN','K. Mansouri scanned BC-0824'],['ROOM','M. Benali added Exam Block']].map(([k,v])=>`<div class="card"><span class="pill blue">${k}</span><div style="font-size:12px;font-weight:700;margin-top:5px">${v}</div></div>`).join('')}`},
+      s33:{g:'Team Finder · US-36 (3)',c:'S-33',t:'Team Finder Board',r:'/activities/:id/teams',api:'GET /activities/{id}/teams/',go:['s34','s35','s05'],d:'NEW from ESTIN survey (n=42): "I want to participate but I didn\'t find a team". Browse open teams or solo students filtered by skill.',h:()=>`
+        <div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:19px">Team Finder</strong><div style="font-size:11px;color:var(--ink3)">DataThon kickoff · 2–4 members</div></div><span class="pill violet">US-36</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-p" style="height:36px">Open teams (4)</button><button class="btn btn-s" style="height:36px">Solo looking (9)</button></div>
+        ${[['NS','NeuralSquad','2/4 members','Design · Pitch','#b07cff,#5b3be0'],['DB','DataBuilders','3/4 members','AI/ML','#6aa6ff,#1e4fd8'],['KP','KagglePioneers','1/4 members','Dev · AI/ML','#6fd59d,#12834c']].map(([s,n,m,nd,g])=>`<div class="card"><div class="row"><div class="mark" style="background:linear-gradient(135deg,${g})">${s}</div><div style="flex:1"><strong>${n}</strong><div style="font-size:10px;color:var(--ink3)">${m}</div></div><span class="pill green">OPEN</span></div><div style="margin:7px 0"><span class="pill violet">Need: ${nd}</span></div><button class="btn btn-p" style="height:36px;background:var(--accentSoft);color:var(--accent2)" onclick="go('s35')">Request to join</button></div>`).join('')}
+        <button class="btn btn-p" onclick="go('s34')">Post my profile / Create team</button>`},
+      s34:{g:'Team Finder · US-36 (3)',c:'S-34',t:'Post Team Listing',r:'/activities/:id/teams/new',api:'POST /activities/{id}/teams/',go:['s35','s33'],d:'Publish either a solo "I need a team" card or an open team listing with role chips and privacy-safe contact reveal.',h:()=>`
+        <h2 style="font-size:19px;font-weight:800">Post to Team Finder</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-p" style="height:36px">I need a team</button><button class="btn btn-s" style="height:36px">I have a team</button></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:9px"><strong style="font-size:12px;color:var(--ink3)">Skills / roles (up to 3)</strong><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="pill" style="background:var(--accent);color:#fff">UI/UX Design</span><span class="pill" style="background:var(--accent);color:#fff">Frontend</span><span class="pill blue">AI / ML</span><span class="pill blue">Backend</span><span class="pill blue">Pitch</span></div><div class="inp" style="height:56px">2CS SIQ · Figma + React for DataThon!</div><div class="inp">a.benali@estin.dz</div></div>
+        <div class="card" style="background:var(--greenSoft);color:var(--green);font-size:11px;font-weight:700">🔒 Email revealed only after mutual match.</div>
+        <button class="btn btn-p" onclick="go('s35')">Publish my listing</button>`},
+      s35:{g:'Team Finder · US-36 (3)',c:'S-35',t:'My Team & Requests',r:'/activities/:id/teams/me',api:'PATCH /teams/{id}/requests/{r}/',go:['s05','s33'],d:'Manage confirmed teammates and accept/decline incoming join requests before locking the team roster.',h:()=>`
+        <div class="hero" style="background:linear-gradient(135deg,#b07cff,#5b3be0)"><span class="pill white">DATATHON · TEAM</span><h2 style="font-size:21px">NeuralSquad (3/4)</h2><div style="font-size:11px;opacity:.92">1 spot left · Need: Pitch & Slides</div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:7px"><strong style="font-size:12px">Confirmed (3)</strong><div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>Amina Benali</strong> · UI/UX</span><span class="pill green">✓ IN</span></div><div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>Yanis Khelifi</strong> · AI/ML</span><span class="pill green">✓ IN</span></div><div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>Lina Meziani</strong> · Backend</span><span class="pill green">✓ IN</span></div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px"><strong style="font-size:12px">Incoming request (1)</strong><div style="font-size:12px"><strong>Ramy Boudjema · 3CS</strong><div style="font-size:11px;color:var(--ink3)">Pitch & Slides · “Won 2 campus pitches!”</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-g" style="height:36px">Accept (4/4)</button><button class="btn btn-r" style="height:36px">Decline</button></div></div>
+        <button class="btn btn-p" onclick="go('s05')">Confirm team & lock roster</button>`}
+    };
+
+    function buildSidebar(){
+      const groups=[...new Set(Object.values(S).map(s=>s.g))];
+      document.getElementById('sidebar').innerHTML=groups.map(g=>
+        `<h2>${g}</h2>`+Object.entries(S).filter(([,s])=>s.g===g).map(([id,s])=>
+          `<button class="sbtn ${id===cur?'active':''}" onclick="go('${id}')"><span class="tag">${s.c}</span><span>${s.t}</span></button>`
+        ).join('')
+      ).join('');
+    }
+    function render(){
+      const s=S[cur];
+      document.getElementById('phone').className='phone'+(mode==='wire'?' wire':(s.dark?' dark':''));
+      document.getElementById('body').innerHTML=s.h();
+      document.getElementById('navslot').innerHTML=s.nav?s.nav(cur):'';
+      document.getElementById('inspector').innerHTML=`
+        <span class="pill blue">${s.c} · ${s.g}</span>
+        <h3>${s.t}</h3>
+        <p>${s.d}</p>
+        <div class="kv">
+          <div><span>Route</span><code>${s.r}</code></div>
+          <div><span>API</span><code>${s.api}</code></div>
+          <div><span>Mode</span><strong>${mode==='wire'?'Low-Fi Wireframe':'High-Fi Compose UI'}</strong></div>
+        </div>
+        ${s.go?.length?`<div style="margin-top:14px;font-size:10px;font-weight:800;color:var(--ink3);text-transform:uppercase">Quick jump (prototype links)</div><div class="links">${s.go.map(id=>`<button onclick="go('${id}')">→ ${S[id].c} ${S[id].t}</button>`).join('')}</div>`:''}
+      `;
+      buildSidebar();
+    }
+    function go(id){cur=id;render();}
+    function setMode(m){mode=m;document.getElementById('m-hifi').classList.toggle('active',m==='hifi');document.getElementById('m-wire').classList.toggle('active',m==='wire');render();}
+    render();
+  </script>
+</body>
+</html>

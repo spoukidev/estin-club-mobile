@@ -1,0 +1,28 @@
+name: Android CI (Ready for Sprint M1)
+
+on:
+  workflow_dispatch:
+  # Uncomment once the Gradle project (gradlew) is scaffolded in Sprint M1:
+  # push:
+  #   branches: [ main ]
+  # pull_request:
+  #   branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Check Gradle project
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew lintDebug testDebugUnitTest assembleDebug
+          else
+            echo "Docs & Design phase — Gradle scaffold scheduled for Sprint M1 (MOB-EN-01)."
+          fi

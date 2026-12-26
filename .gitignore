@@ -1,0 +1,25 @@
+# Android / Kotlin / Gradle
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+output.json
+
+# Signing & Secrets
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+.env
+.env.*
+
+# Logs & APKs
+*.log
+*.apk
+*.aab
