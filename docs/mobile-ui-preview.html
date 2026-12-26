@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClubHub Mobile — Full 32-Screen Interactive Prototype (Kotlin / Android)</title>
+  <title>ClubHub Mobile — Full 41-Screen Interactive Prototype (Kotlin / Android)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -119,8 +119,8 @@
       <div class="brand">
         <div class="logo">C</div>
         <div>
-          <h1>ClubHub Mobile — Full 35-Screen Prototype</h1>
-          <p>32 Desktop Screens + 3 New Team Finder Screens (US-36) · Auth, Student, Club Admin, Reviewer & Global Admin</p>
+          <h1>ClubHub Mobile — Full 41-Screen Prototype</h1>
+          <p>32 Desktop Screens + 3 Team Finder (US-36) + 6 Onboarding, Modal & System-State Screens · Kotlin / Jetpack Compose</p>
         </div>
       </div>
       <div class="actions">
@@ -128,7 +128,7 @@
           <button id="m-hifi" class="active" onclick="setMode('hifi')">High-Fi UI</button>
           <button id="m-wire" onclick="setMode('wire')">Wireframe</button>
         </div>
-        <a class="figma-link" href="https://www.figma.com/design/L2z5ab5Xzm7IBbbj5Ksoxy" target="_blank" rel="noreferrer">Open Figma Prototype (104 links) ↗</a>
+        <a class="figma-link" href="https://www.figma.com/design/L2z5ab5Xzm7IBbbj5Ksoxy" target="_blank" rel="noreferrer">Open Figma Prototype (115+ links) ↗</a>
       </div>
     </header>
 
@@ -337,7 +337,72 @@
         <div class="hero" style="background:linear-gradient(135deg,#b07cff,#5b3be0)"><span class="pill white">DATATHON · TEAM</span><h2 style="font-size:21px">NeuralSquad (3/4)</h2><div style="font-size:11px;opacity:.92">1 spot left · Need: Pitch & Slides</div></div>
         <div class="card" style="display:flex;flex-direction:column;gap:7px"><strong style="font-size:12px">Confirmed (3)</strong><div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>Amina Benali</strong> · UI/UX</span><span class="pill green">✓ IN</span></div><div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>Yanis Khelifi</strong> · AI/ML</span><span class="pill green">✓ IN</span></div><div style="display:flex;justify-content:space-between;font-size:12px"><span><strong>Lina Meziani</strong> · Backend</span><span class="pill green">✓ IN</span></div></div>
         <div class="card" style="display:flex;flex-direction:column;gap:8px"><strong style="font-size:12px">Incoming request (1)</strong><div style="font-size:12px"><strong>Ramy Boudjema · 3CS</strong><div style="font-size:11px;color:var(--ink3)">Pitch & Slides · “Won 2 campus pitches!”</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-g" style="height:36px">Accept (4/4)</button><button class="btn btn-r" style="height:36px">Decline</button></div></div>
-        <button class="btn btn-p" onclick="go('s05')">Confirm team & lock roster</button>`}
+        <button class="btn btn-p" onclick="go('s05')">Confirm team & lock roster</button>`},
+      s36:{g:'Onboarding & States (6)',c:'S-36',t:'Splash & Routing',r:'/splash',api:'GET /auth/me',go:['s01','s37','s04'],d:'Cold-start brand screen checking EncryptedSharedPreferences JWT & routing directly to Discover or Sign In.',h:()=>`
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:600px">
+          <div class="logo" style="width:72px;height:72px;border-radius:22px;font-size:34px">C</div>
+          <h2 style="font-size:26px;font-weight:800">ClubHub</h2>
+          <div style="font-size:12px;color:var(--ink3)">ESTIN Béjaïa · Campus Clubs</div>
+          <span class="pill blue" style="margin-top:6px;cursor:pointer" onclick="go('s37')">Checking session…</span>
+          <div style="font-size:10px;color:var(--ink3);margin-top:80px">v1.0 · Kotlin Jetpack Compose</div>
+        </div>`},
+      s37:{g:'Onboarding & States (6)',c:'S-37',t:'Student Register',r:'/register',api:'POST /auth/register',go:['s04','s01'],d:'Dedicated student sign-up validating @estin.dz domain, academic year, speciality, and 10+ char password strength.',h:()=>`
+        <div style="display:flex;align-items:center;gap:10px"><button class="card" style="padding:6px 11px;border-radius:999px;cursor:pointer" onclick="go('s01')">←</button><h2 style="font-size:20px;font-weight:800">Create account</h2></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px">
+          <strong style="font-size:12px">Join ESTIN campus life in 30 seconds</strong>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="inp">Amina</div><div class="inp">Benali</div></div>
+          <div class="inp"><span>a.benali@estin.dz</span><span style="color:var(--accent);font-weight:700;font-size:10px">✓ @estin.dz</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="inp">Year: 1CP ▾</div><div class="inp">Preparatory ▾</div></div>
+          <div class="inp"><span>Password (min 10 chars)</span><span style="color:var(--accent);font-weight:700;font-size:10px">Show</span></div>
+          <div class="inp">Confirm password</div>
+          <span class="pill green">✓ Strong password · 12 chars</span>
+        </div>
+        <div class="card" style="background:var(--accentSoft);color:var(--accent2);font-size:11px;font-weight:600">Your @estin.dz account unlocks 1-click sign-up, offline QR tickets, and Team Finder.</div>
+        <button class="btn btn-p" onclick="go('s04')">Create student account</button>`},
+      s38:{g:'Onboarding & States (6)',c:'S-38',t:'Notifications Feed',r:'/notifications',api:'GET /me/notifications/',go:['s10','s35','s11'],d:'Bell destination showing unread registration confirmations, Team Finder match alerts, room updates & 24h reminders.',h:()=>`
+        <div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;align-items:center;gap:8px"><button class="card" style="padding:6px 11px;border-radius:999px;cursor:pointer" onclick="go('s04')">←</button><h2 style="font-size:20px;font-weight:800">Notifications</h2></div><span style="font-size:11px;font-weight:700;color:var(--accent)">Mark all read</span></div>
+        <div style="font-size:10px;font-weight:800;color:var(--accent)">NEW (2)</div>
+        <div class="card row" onclick="go('s10')"><span class="pill green">✓</span><div style="flex:1"><strong style="font-size:12px">You're registered!</strong><div style="font-size:10px;color:var(--ink3)">Intro to Git & GitHub · Ticket BC-0824 ready</div></div></div>
+        <div class="card row" onclick="go('s35')"><span class="pill violet">★</span><div style="flex:1"><strong style="font-size:12px">Team match accepted!</strong><div style="font-size:10px;color:var(--ink3)">Ramy joined NeuralSquad (4/4 ready)</div></div></div>
+        <div style="font-size:10px;font-weight:800;color:var(--ink3);margin-top:4px">EARLIER</div>
+        <div class="card row"><span class="pill orange">!</span><div style="flex:1"><strong style="font-size:12px">Room updated</strong><div style="font-size:10px;color:var(--ink3)">DataThon kickoff moved to Amphi B</div></div></div>
+        <div class="card row"><span class="pill blue">⏱</span><div style="flex:1"><strong style="font-size:12px">24h Reminder</strong><div style="font-size:10px;color:var(--ink3)">Campus clean-up starts tomorrow 09:00</div></div></div>
+        <button class="btn btn-s" onclick="go('s11')">Notification preferences</button>`},
+      s39:{g:'Onboarding & States (6)',c:'S-39',t:'M3 Bottom Sheets',r:'/modals',api:'DELETE /registrations/ · POST /invitations/',go:['s10','s17'],d:'Material 3 ModalBottomSheet overlays with centered drag handles for destructive cancel confirmation & club admin member invites.',h:()=>`
+        <div class="card" style="background:rgba(15,23,42,.12);font-size:11px"><strong>Backdrop · Dimmed active screen (S-10 / S-17)</strong><div style="color:var(--ink2);margin-top:2px">Material 3 ModalBottomSheet overlays keep context visible.</div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:9px">
+          <div style="width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:0 auto"></div>
+          <span class="pill red">US-17 · CONFIRMATION SHEET</span>
+          <strong style="font-size:16px">Cancel your registration?</strong>
+          <p style="font-size:11px;color:var(--ink2)">Your spot in Intro to Git & GitHub (BC-0824) will be freed immediately and offered to the waitlist.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn btn-s" style="height:38px" onclick="go('s10')">Keep ticket</button><button class="btn" style="height:38px;background:var(--red);color:#fff" onclick="go('s04')">Yes, cancel</button></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:9px">
+          <div style="width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:0 auto"></div>
+          <span class="pill blue">US-08 · CLUB ADMIN SHEET</span>
+          <strong style="font-size:16px">Invite to Bytecraft</strong>
+          <div class="inp">student@estin.dz</div>
+          <div style="display:flex;gap:6px"><span class="pill" style="background:var(--accent);color:#fff">Member</span><span class="pill gray">Club Admin</span><span class="pill blue">Dept: Tech</span></div>
+          <button class="btn btn-p" style="height:40px" onclick="go('s17')">Send 7-day invite link</button>
+        </div>`},
+      s40:{g:'Onboarding & States (6)',c:'S-40',t:'Camera Perm & Error',r:'/admin/checkin/perm',api:'Android CAMERA + HTTP 404/409',dark:true,go:['s16','s13'],d:'Dark-mode CameraX permission rationale with manual code fallback, plus inline invalid-ticket (404) & duplicate-scan feedback cards.',h:()=>`
+        <div style="display:flex;justify-content:space-between;align-items:center"><button style="border:0;background:#1e293b;color:#fff;border-radius:999px;padding:6px 11px;cursor:pointer" onclick="go('s16')">←</button><strong>QR Door Check-in</strong><span class="pill" style="background:#1e293b;color:#93c5fd">CAMERA PERM</span></div>
+        <div style="background:#111827;border:1px solid #1e293b;border-radius:24px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+          <div style="width:48px;height:48px;border-radius:14px;background:#1e3a8a;display:grid;place-items:center;font-size:20px">📷</div>
+          <strong style="font-size:16px">Allow camera for QR check-in</strong>
+          <p style="font-size:11px;color:#94a3b8">ClubHub only uses CameraX + ML Kit to scan student ticket codes at workshop doors. No photos are stored.</p>
+          <button class="btn btn-p" onclick="go('s16')">Allow camera access</button>
+          <button class="btn" style="background:#1e293b;color:#e2e8f0" onclick="go('s16')">Use manual code instead</button>
+        </div>
+        <div style="font-size:10px;font-weight:800;color:#94a3b8">SCAN ERROR & DUPLICATE FEEDBACK</div>
+        <div style="background:#7f1d1d;border:1px solid #ef4444;border-radius:16px;padding:12px;font-size:11px"><strong style="color:#fecaca">✕ Invalid ticket code (404)</strong><div style="color:#fee2e2;margin-top:3px">Ticket BC-9999 does not belong to Intro to Git & GitHub.</div></div>
+        <div style="background:#78350f;border:1px solid #f59e0b;border-radius:16px;padding:12px;font-size:11px"><strong style="color:#fde68a">▲ Already checked in</strong><div style="color:#fef3c7;margin-top:3px">Amina Benali (BC-0824) was already scanned at 10:04 AM.</div></div>`},
+      s41:{g:'Onboarding & States (6)',c:'S-41',t:'System States',r:'/states',api:'NetworkMonitor + Room DB',go:['s04','s10'],d:'Reusable Compose state kit: Offline Room DB banner, loading skeleton shimmer, empty search state (US-14), and network error retry.',h:()=>`
+        <h2 style="font-size:22px;font-weight:800">System States</h2>
+        <div class="card" style="background:var(--orangeSoft);border-color:#fde68a;display:flex;justify-content:space-between;align-items:center;padding:10px 13px"><span style="font-size:11px;font-weight:700;color:var(--orange)">⚡ Offline · Showing cached QR & feed</span><span class="pill white" style="color:var(--orange)">Room DB</span></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="font-size:10px;font-weight:800;color:var(--ink3)">LOADING · SKELETON SHIMMER</div><div style="display:flex;gap:10px;align-items:center"><div style="width:42px;height:42px;border-radius:12px;background:#e2e8f0"></div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="height:10px;border-radius:999px;background:#e2e8f0;width:85%"></div><div style="height:10px;border-radius:999px;background:#eef2f7;width:55%"></div></div></div></div>
+        <div class="card" style="text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center"><span class="pill blue">US-14 · EMPTY SEARCH</span><strong>No activities match "robotics"</strong><p style="font-size:11px;color:var(--ink3)">Try clearing filters or browse popular workshops this week.</p><button class="btn btn-p" style="width:180px;height:38px" onclick="go('s04')">Clear all filters</button></div>
+        <div class="card" style="background:var(--redSoft);border-color:#fecaca;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center"><strong style="color:var(--red)">Couldn't reach ClubHub server</strong><p style="font-size:11px;color:#7f1d1d">Check your Wi-Fi or campus connection. Your saved QR tickets still work offline.</p><button class="btn" style="width:180px;height:38px;background:var(--red);color:#fff" onclick="go('s10')">Retry connection</button></div>`}
     };
 
     function buildSidebar(){

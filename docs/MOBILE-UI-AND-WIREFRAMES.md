@@ -1,26 +1,27 @@
-# ClubHub Mobile (Android · Kotlin) — Full 32-Screen UI System, Audit & Figma Prototype
+# ClubHub Mobile (Android · Kotlin) — Full 41-Screen UI System, Audit & Figma Prototype
 
 > **Live Figma Design & Interactive Prototype:** [`ClubHub Mobile — Wireframes & UI (Kotlin Android)`](https://www.figma.com/design/L2z5ab5Xzm7IBbbj5Ksoxy)
 >
-> **File Key:** `L2z5ab5Xzm7IBbbj5Ksoxy` · **Parity:** **32 / 32 Desktop Screens + 3 New Team Finder Mobile Screens (`US-36`) = 35 Total**
+> **File Key:** `L2z5ab5Xzm7IBbbj5Ksoxy` · **Parity:** **32 / 32 Desktop Screens + 3 Team Finder Screens (`US-36`) + 6 Onboarding, Modal & System-State Screens = 41 Total**
 >
-> **Clickable Prototype Flows in Figma:** **110+ interactive `ON_CLICK` links** + **4 Flow Starting Points** (click **▶ Present** on Pages 03, 04, 05, or 06).
+> **Clickable Prototype Flows in Figma:** **116+ interactive `ON_CLICK` links** + **5 Flow Starting Points** (click **▶ Present** on Pages 03, 04, 05, 06, or 07).
 >
 > **Interactive Browser Prototype:** Open [`mobile-ui-preview.html`](mobile-ui-preview.html) in any browser.
 
 ---
 
-## 1. Figma File Structure (6 Pages · 100% Editable Vectors)
+## 1. Figma File Structure (7 Pages · 100% Editable Vectors)
 
 | Page | Node ID | Screens | Prototype Flow Starting Point | Reactions |
 |---|---|---|---|---:|
 | `01 · Foundations & Components` | `0:1` | Tokens, `ClubHub Mobile` variables (30), **8 Figma Components** (`BrandLogo "C"`, `OpsBottomNav`, `BottomNav`, Buttons, Chips, `ActivityCard`) | — | — |
 | `02 · Low-Fi Wireframes (12 Core Flows)` | `2:2` | `WF-01` → `WF-12` grayscale annotated blueprint | — | — |
-| `03 · Auth & Student UI (14 Screens)` | `2:3` | **`S-01` → `S-11` + `S-33` → `S-35` (`US-36` Team Finder)** | `Student & Auth Full Flow (S-01 → S-11)` (`8:25`) | **38+** |
+| `03 · Auth, Student & Team Finder (14 Screens)` | `2:3` | **`S-01` → `S-11` + `S-33` → `S-35` (`US-36` Team Finder)** | `Student & Auth Full Flow (S-01 → S-11)` (`8:25`) | **38+** |
 | `04 · Club Admin UI (9 Screens)` | `2:4` | **`S-12` → `S-20`** (Full Bytecraft OpsShell + Dark CameraX QR) | `Club Admin Flow (S-12 → S-20)` (`8:938`) | **32** |
 | `05 · Reviewer UI (3 Screens)` | `7:2` | **`S-21` → `S-23`** (Inbox, Room Calendar, History CSV) | `Reviewer Flow (S-21 → S-23)` (`8:1435`) | **9** |
 | `06 · Global Admin UI (9 Screens)` | `7:3` | **`S-24` → `S-32`** (Overview, Clubs, Users, Rooms, Rules, Audit) | `Global Admin Flow (S-24 → S-32)` (`8:1630`) | **29** |
-| **TOTAL** | — | **32 / 32 High-Fi Screens + 12 Wireframes** | **4 Interactive Flows** | **104** |
+| `07 · Register, Modals & System States (6 Screens)` | `34:2` | **`S-36` → `S-41`** (Splash, Register, Notifications, M3 Sheets, Camera Perm & Error, System States) | `Onboarding, Modals & States (S-36 → S-41)` (`34:6`) | **7** |
+| **TOTAL** | — | **41 High-Fi Screens + 12 Wireframes** | **5 Interactive Flows** | **115+** |
 
 ---
 
@@ -38,9 +39,9 @@
 
 ---
 
-## 3. Complete 32-Screen Parity Catalog (Desktop Route ↔ Mobile Screen ↔ Figma Node)
+## 3. Complete 41-Screen Parity Catalog (Desktop Route ↔ Mobile Screen ↔ Figma Node)
 
-### 3.1 Auth & Student (`Page 03 · 2:3` · 11 Screens)
+### 3.1 Auth, Student & Team Finder (`Page 03 · 2:3` · 14 Screens)
 
 | ID | Mobile Screen | Desktop Route | Figma Frame Node | Kotlin Screen | Primary API |
 |---|---|---|---|---|---|
@@ -94,6 +95,17 @@
 | `S-30` | Multi-Club Approvals (**Read-Only 403**) | `/global/approvals` | `8:2010` | `GlobalApprovalsScreen.kt` | `GET /approvals/` |
 | `S-31` | Platform Rules (18:00, SLA, buffer) | `/global/rules` | `8:2056` | `GlobalRulesScreen.kt` | `PATCH /platform/rules/` |
 | `S-32` | Immutable Audit Log (append-only + CSV) | `/global/audit` | `8:2110` | `GlobalAuditScreen.kt` | `GET /platform/audit/` |
+
+### 3.5 Onboarding, Modals & System States (`Page 07 · 34:2` · 6 Screens)
+
+| ID | Mobile Screen | Mobile Route | Figma Frame Node | Kotlin Screen / Composable | Primary API / Android Tech |
+|---|---|---|---|---|---|
+| `S-36` | Splash & Session Routing (auto-login check) | `/splash` | `34:11` | `SplashScreen.kt` | `GET /auth/me` + EncryptedPrefs |
+| `S-37` | Student Register (`@estin.dz`, year, speciality) | `/register` | `34:43` | `RegisterScreen.kt` | `POST /auth/register` |
+| `S-38` | Notifications Feed (bell destination, mark read) | `/notifications` | `34:101` | `NotificationsScreen.kt` | `GET /me/notifications/` |
+| `S-39` | Material 3 Bottom Sheets (Cancel Ticket & Invite) | `/modals` | `34:174` | `ModalBottomSheet` overlays | `DELETE /registrations/{id}/` · `POST /invitations/` |
+| `S-40` | CameraX Permission & Scan Error / Duplicate Cards | `/admin/checkin/perm` | `34:229` | `CameraPermissionOverlay.kt` | Android `CAMERA` runtime permission + HTTP 404/409 |
+| `S-41` | System States (Offline Room DB, Shimmer, Empty, Error) | `/states` | `34:272` | `SystemStateComponents.kt` | `NetworkMonitor` + Room DB cache |
 
 ---
 
